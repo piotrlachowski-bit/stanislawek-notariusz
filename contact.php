@@ -7,7 +7,7 @@ declare(strict_types=1);
 date_default_timezone_set('Europe/Warsaw');
 
 const RECIPIENT   = 'stanislawek@notar.pl';
-const FROM_EMAIL  = 'formularz@stanislawek-notariusz.pl';
+const FROM_EMAIL  = 'stanislawek@notar.pl';
 const FROM_NAME   = 'Formularz – stanislawek-notariusz.pl';
 const SITE        = 'https://stanislawek-notariusz.pl';
 const RATE_MAX    = 5;      // wiadomości z jednego IP
