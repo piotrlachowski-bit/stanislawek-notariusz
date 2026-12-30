@@ -367,359 +367,7 @@
  ]
 }
 </script>
-<style>
-  :root{
-    --navy:#1e3a2f; --navy-2:#2a4b3d; --navy-3:#132820;
-    --gold:#b5894b; --gold-dark:#936c34; --gold-light:#e2cb9f;
-    --cream:#f6f3ea; --text:#2b2b2b; --muted:#666; --line:#e5dfd3;
-    --serif:'Cormorant Garamond', Georgia, serif;
-    --sans:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    --ease:cubic-bezier(.2,.7,.2,1);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:var(--sans);color:var(--text);background:#fff;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  img,svg{display:block}
-  .container{width:min(1160px,92%);margin:0 auto}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#fff;padding:10px 18px;z-index:999}
-  .skip:focus{left:12px;top:12px}
-
-  /* Reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-  /* Topbar */
-  .topbar{background:var(--navy-3);color:var(--gold-light);font-size:13.5px}
-  .topbar .container{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
-  .topbar span,.topbar a{display:inline-flex;align-items:center;gap:8px}
-  .topbar a:hover{color:#fff}
-
-  /* Header */
-  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-  header.scrolled{box-shadow:0 6px 30px rgba(30,58,47,.08)}
-  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 0;transition:padding .3s}
-  header.scrolled .container{padding:10px 0}
-  .brand{display:flex;align-items:center;gap:14px}
-  .seal{width:50px;height:50px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);position:relative}
-  .seal::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(181,137,75,.5);border-radius:50%}
-  .brand-text strong{display:block;font-family:var(--serif);font-size:23px;color:var(--navy);line-height:1.1;font-weight:700}
-  .brand-text small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-  nav ul{display:flex;gap:28px;list-style:none;align-items:center}
-  nav a{font-size:14.5px;font-weight:500;color:var(--navy);position:relative;padding:4px 0}
-  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
-  nav a:hover::after,nav a.active::after{width:100%}
-  nav .nav-cta{background:var(--navy);color:#fff;padding:10px 20px;border-radius:2px}
-  nav .nav-cta::after{display:none}
-  nav .nav-cta:hover{background:var(--gold)}
-  .menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--navy)}
-
-  /* Hero */
-  .hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:
-     radial-gradient(circle at 85% 15%,rgba(181,137,75,.22),transparent 45%),
-     radial-gradient(circle at 5% 95%,rgba(181,137,75,.1),transparent 35%),
-     repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 96px)}
-  .hero-emblem{position:absolute;right:-120px;bottom:-140px;width:520px;height:520px;opacity:.06;color:#fff}
-  .hero .container{position:relative;padding:110px 0 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
-  .eyebrow{font-size:12.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:14px;margin-bottom:22px}
-  .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold)}
-  .hero .display{font-family:var(--serif);font-weight:600;font-size:clamp(42px,5.6vw,70px);line-height:1.05;margin-bottom:24px}
-  .hero .display em{font-style:italic;color:var(--gold-light)}
-  .hero p.lead{color:#cdd9d2;font-size:17.5px;max-width:540px;margin-bottom:38px}
-  .btns{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:all .25s;border:0;cursor:pointer;font-family:var(--sans)}
-  .btn-gold{background:var(--gold);color:#fff}
-  .btn-gold:hover{background:var(--gold-dark);transform:translateY(-2px)}
-  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
-  .btn-ghost:hover{border-color:var(--gold-light);color:var(--gold-light)}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn-navy:hover{background:var(--gold)}
-  .hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(226,203,159,.3);padding:40px 36px;backdrop-filter:blur(4px)}
-  .hero-card h3{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:18px;color:var(--gold-light)}
-  .hero-card li{list-style:none;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;color:#e1e9e4}
-  .hero-card li:last-child{border:0}
-  .hero-card svg{flex-shrink:0;color:var(--gold);margin-top:5px}
-  .stats{position:relative;border-top:1px solid rgba(255,255,255,.1)}
-  .stats .container{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
-  .stat{padding:30px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
-  .stat:last-child{border-right:0}
-  .stat b{display:block;font-family:var(--serif);font-size:38px;font-weight:600;color:var(--gold-light);line-height:1.1}
-  .stat span{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#a9bcb2}
-
-  /* Sections */
-  section{padding:100px 0}
-  .section-head{text-align:center;max-width:700px;margin:0 auto 60px}
-  .section-head .eyebrow{justify-content:center;color:var(--gold)}
-  .section-head .eyebrow::after{content:"";width:40px;height:1px;background:var(--gold)}
-  .section-head h2,.h2{font-family:var(--serif);font-size:clamp(34px,4vw,48px);font-weight:600;color:var(--navy);line-height:1.12;margin-bottom:16px}
-  .section-head p{color:var(--muted)}
-
-  /* About */
-  .about{background:var(--cream)}
-  .about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}
-  .about-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy),var(--navy-2));display:grid;place-items:center;color:var(--gold-light);overflow:hidden}
-  .about-visual::after{content:"";position:absolute;inset:18px;border:1px solid rgba(226,203,159,.4)}
-  .about-visual svg.bg{position:absolute;width:85%;opacity:.07;color:#fff}
-  .about-visual .big{font-family:var(--serif);text-align:center;position:relative}
-  .about-visual .big small{display:block;font-size:14px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:6px}
-  .about-visual .big b{display:block;font-size:96px;font-weight:600;line-height:1;color:#fff}
-  .about-visual .big span{font-size:15px;letter-spacing:.2em;text-transform:uppercase}
-  .about-text .eyebrow{color:var(--gold)}
-  .about-text p{margin-bottom:18px;color:#444}
-  .quote{font-family:var(--serif);font-style:italic;font-size:23px;color:var(--navy);border-left:2px solid var(--gold);padding:4px 0 4px 22px;margin:26px 0;line-height:1.45}
-  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
-  .value{border-top:2px solid var(--gold);padding-top:14px}
-  .value h4{font-family:var(--serif);font-size:21px;color:var(--navy);font-weight:600}
-  .value p{font-size:14px;color:var(--muted);margin:0}
-
-  /* Services */
-  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .service{background:#fff;padding:38px 30px;transition:background .35s,transform .35s;position:relative}
-  .service::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .45s var(--ease)}
-  .service:hover{background:var(--cream)}
-  .service:hover::before{width:100%}
-  .service .ic{width:54px;height:54px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin-bottom:22px;transition:background .3s,color .3s}
-  .service:hover .ic{background:var(--gold);color:#fff}
-  .service h3{font-family:var(--serif);font-size:24px;color:var(--navy);font-weight:600;margin-bottom:10px;line-height:1.2}
-  .service p{font-size:15px;color:var(--muted)}
-  .service ul{margin-top:12px;list-style:none}
-  .service ul li{font-size:14px;color:#555;padding-left:18px;position:relative;margin-bottom:4px}
-  .service ul li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--gold)}
-
-  /* Process */
-  .process{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-  .process .section-head h2{color:#fff}
-  .process .section-head p{color:#a9bcb2}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;counter-reset:s;position:relative}
-  .steps::before{content:"";position:absolute;top:50px;left:4%;right:4%;height:1px;background:linear-gradient(90deg,transparent,rgba(226,203,159,.4),transparent)}
-  .step{position:relative;padding-top:10px}
-  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:60px;color:var(--gold);line-height:1;display:inline-block;margin-bottom:16px;background:var(--navy);padding-right:14px;position:relative}
-  .step h4{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:8px}
-  .step p{font-size:14.5px;color:#a9bcb2}
-
-  /* Docs */
-  .docs{background:var(--cream)}
-  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-  .tab{padding:12px 22px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--navy);border-radius:2px;transition:all .2s}
-  .tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .tab:hover:not([aria-selected=true]){border-color:var(--gold)}
-  .panel{display:none;background:#fff;border:1px solid var(--line);padding:40px 44px;max-width:860px;margin:0 auto}
-  .panel.show{display:block;animation:fade .4s var(--ease)}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .panel h3{font-family:var(--serif);font-size:26px;color:var(--navy);font-weight:600;margin-bottom:16px}
-  .panel ul{columns:2;column-gap:40px}
-  .panel li{list-style:none;padding:9px 0 9px 30px;font-size:15px;position:relative;break-inside:avoid}
-  .panel li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-  .panel .tip{margin-top:20px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:16px}
-
-  /* FAQ */
-  .faq-list{max-width:840px;margin:0 auto}
-  details{background:#fff;border:1px solid var(--line);margin-bottom:12px;transition:border-color .3s}
-  details[open]{border-color:var(--gold-light)}
-  summary{cursor:pointer;padding:22px 28px;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--sans);font-size:24px;color:var(--gold);font-weight:300;transition:transform .3s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{padding:0 28px 24px;color:#555;font-size:15.5px}
-
-  /* Contact */
-  .contact{background:var(--cream)}
-  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;border:1px solid var(--line);background:#fff}
-  .contact-info{background:var(--navy);color:#fff;padding:50px 44px}
-  .contact-info h3{font-family:var(--serif);font-size:32px;font-weight:600;margin-bottom:30px;color:#fff;line-height:1.15}
-  .ci{display:flex;gap:18px;margin-bottom:26px}
-  .ci .ic{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(226,203,159,.5);display:grid;place-items:center;color:var(--gold-light)}
-  .ci small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:2px}
-  .ci div{font-size:15.5px;color:#e5ece8}
-  .ci a:hover{color:var(--gold-light)}
-  .reg{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#98aba0;line-height:1.9}
-  .map{position:relative;min-height:500px;background:
-     linear-gradient(rgba(248,245,239,.92),rgba(248,245,239,.92)),
-     repeating-linear-gradient(0deg,#d8d1bf 0 1px,transparent 1px 44px),
-     repeating-linear-gradient(90deg,#d8d1bf 0 1px,transparent 1px 44px);display:grid;place-items:center;text-align:center;padding:30px}
-  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.3)}
-  .map-pin{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 10px rgba(30,58,47,.08)}
-  .map h4{font-family:var(--serif);font-size:26px;color:var(--navy);font-weight:600}
-  .map p{font-size:14px;color:var(--muted);max-width:360px;margin:8px auto 22px}
-  .map .btns{justify-content:center}
-  .btn-outline{border:1px solid var(--navy);color:var(--navy);background:transparent}
-  .btn-outline:hover{background:var(--navy);color:#fff}
-
-  /* Footer */
-  footer{background:var(--navy-3);color:#8fa398;font-size:14px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:60px 0 40px}
-  footer h5{font-family:var(--serif);font-size:20px;color:var(--gold-light);font-weight:600;margin-bottom:14px}
-  footer li{list-style:none;margin-bottom:8px}
-  footer a:hover{color:var(--gold-light)}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.08)}
-  .foot-bottom .container{display:flex;justify-content:space-between;gap:20px;padding:22px 0;flex-wrap:wrap;font-size:13px}
-  .linkbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .linkbtn:hover{color:var(--gold-light)}
-
-  /* Dialog RODO */
-  dialog{border:0;max-width:760px;width:92%;max-height:85vh;padding:0;margin:auto;box-shadow:0 40px 80px rgba(0,0,0,.35)}
-  dialog::backdrop{background:rgba(19,40,32,.7);backdrop-filter:blur(3px)}
-  .dlg-head{position:sticky;top:0;background:var(--navy);color:#fff;padding:22px 30px;display:flex;justify-content:space-between;align-items:center}
-  .dlg-head h3{font-family:var(--serif);font-size:26px;font-weight:600}
-  .dlg-head button{background:none;border:0;color:var(--gold-light);font-size:30px;cursor:pointer;line-height:1}
-  .dlg-body{padding:28px 30px 34px;font-size:14.5px;color:#444}
-  .dlg-body p,.dlg-body li{margin-bottom:10px}
-  .dlg-body ol{padding-left:20px}
-
-  /* Floating */
-  .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;background:var(--gold);color:#fff;border:0;border-radius:2px;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;z-index:40}
-  .to-top.show{opacity:1;pointer-events:auto;transform:none}
-  .to-top:hover{background:var(--navy)}
-  .mobile-bar{display:none}
-
-
-  /* Font size control */
-  html[data-fs="1"] main, html[data-fs="1"] footer{zoom:1.12}
-  html[data-fs="2"] main, html[data-fs="2"] footer{zoom:1.25}
-  .fs{display:inline-flex;align-items:center;gap:4px}
-  .fs span{margin-right:4px;color:#98aba0}
-  .fs button{background:transparent;border:1px solid rgba(226,203,159,.35);color:var(--gold-light);font-family:var(--serif);font-weight:700;cursor:pointer;width:30px;height:24px;line-height:1;border-radius:2px}
-  .fs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
-  .tb-right{display:inline-flex;align-items:center;gap:22px}
-
-  /* Rotating seal */
-  .hero-card{position:relative}
-  .ring{position:absolute;top:-62px;right:-46px;width:132px;height:132px;color:var(--gold-light)}
-  .ring svg.txt{width:100%;height:100%;animation:spin 40s linear infinite}
-  .ring .core{position:absolute;inset:30px;border-radius:50%;background:var(--navy);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.ring svg.txt{animation:none}}
-
-  /* Links */
-  .links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .link-card{display:flex;flex-direction:column;border:1px solid var(--line);padding:34px 32px;background:#fff;transition:border-color .3s,transform .3s,box-shadow .3s}
-  .link-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(30,58,47,.35)}
-  .link-card small{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .link-card h3{font-family:var(--serif);font-size:24px;color:var(--navy);font-weight:600;margin:6px 0 10px;line-height:1.2}
-  .link-card p{font-size:14.5px;color:var(--muted);flex:1}
-  .link-card .go{margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);display:inline-flex;gap:8px;align-items:center}
-  .link-card:hover .go{color:var(--gold)}
-
-  /* Small utility buttons */
-  .mini{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);padding:9px 16px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;border-radius:2px;transition:all .2s}
-  .mini:hover{border-color:var(--gold);color:var(--gold-dark)}
-  .doc-actions{display:flex;justify-content:center;margin-top:22px}
-  .copy{margin-top:10px;background:none;border:1px solid rgba(226,203,159,.4);color:var(--gold-light);font:500 12.5px var(--sans);padding:6px 12px;cursor:pointer;border-radius:2px}
-  .copy:hover{border-color:var(--gold-light);color:#fff}
-  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 22px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90;border-left:3px solid var(--gold)}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-
-  /* Hours */
-  .hours{border-collapse:collapse;margin-top:4px}
-  .hours td{padding:2px 18px 2px 0;font-size:15px;color:#e5ece8;white-space:nowrap}
-  .hours td:last-child{font-weight:600;color:#fff}
-  .hours-note{display:block;font-size:12.5px;color:var(--gold-light);margin-top:6px}
-
-  /* Fact sheet */
-  .facts{background:#fff}
-  .facts-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:60px;align-items:start}
-  .facts-intro p{color:#444;margin-bottom:16px}
-  .facts dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
-  .facts dt,.facts dd{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .facts dt{font-weight:600;color:var(--navy);padding-right:16px}
-  .facts dd{color:#444}
-  @media (max-width:980px){.facts-grid{grid-template-columns:1fr;gap:30px}}
-  @media (max-width:640px){.facts dl{grid-template-columns:1fr}.facts dt{border-bottom:0;padding-bottom:0}}
-
-  /* Responsive */
-  @media (max-width:980px){
-    .hero .container,.about-grid,.contact-grid{grid-template-columns:1fr}
-    .services-grid{grid-template-columns:1fr 1fr}
-    .links-grid{grid-template-columns:1fr}
-    .ring{top:-50px;right:-10px;width:110px;height:110px}
-    .ring .core{inset:25px}
-    .steps{grid-template-columns:1fr 1fr}.steps::before{display:none}
-    .stats .container{grid-template-columns:1fr 1fr}
-    .stat:nth-child(2){border-right:0}
-    .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
-    .about-visual{aspect-ratio:16/9}
-    .foot-grid{grid-template-columns:1fr}
-    nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-    nav.open{display:block}
-    nav ul{flex-direction:column;gap:0;padding:6px 4% 16px;align-items:stretch}
-    nav li{border-bottom:1px solid var(--line)}
-    nav li:last-child{border:0;padding-top:12px}
-    nav a{display:block;padding:14px 0}
-    nav .nav-cta{text-align:center}
-    .menu-btn{display:block}
-  }
-  @media (max-width:640px){
-    body{padding-bottom:64px}
-    section{padding:72px 0}
-    .services-grid,.steps,.values{grid-template-columns:1fr}
-    .hero .container{padding:70px 0 50px}
-    .topbar .hide-sm{display:none}
-    .ring{display:none}
-    .contact-info,.panel{padding:34px 24px}
-    .panel ul{columns:1}
-    .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
-    .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 0;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-    .mobile-bar a:first-child{background:var(--gold);color:#fff}
-    .mobile-bar a:last-child{background:var(--navy);color:#fff}
-    .to-top{bottom:80px}
-  }
-  /* Print-only blocks (hidden on screen) */
-  .print-head,.print-foot,.print-title,.print-notes{display:none}
-
-  @media print{
-    @page{size:A4;margin:14mm 16mm 12mm}
-    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .topbar,header,.mobile-bar,.to-top,.map,.hero-emblem,.toast,.skip{display:none!important}
-    .hero,.process,.contact-info{background:#fff!important;color:#000!important}
-    .reveal{opacity:1!important;transform:none!important}
-
-    /* Tryb: drukuj listę dokumentów */
-    body.print-docs{background:#fff;font-size:11.5pt;color:#222;padding-bottom:0!important}
-    body.print-docs main{padding-bottom:22mm}
-    body.print-docs main > section:not(#dokumenty),
-    body.print-docs footer,
-    body.print-docs .tabs,
-    body.print-docs .doc-actions,
-    body.print-docs #dokumenty .section-head{display:none!important}
-    body.print-docs #dokumenty{background:#fff!important;padding:0!important}
-    body.print-docs #dokumenty .container{width:100%}
-    body.print-docs .panel{border:0;padding:0;max-width:none;animation:none}
-
-    body.print-docs .print-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:12px;border-bottom:2px solid var(--gold);margin-bottom:6px}
-    body.print-docs .print-head .ph-brand{display:flex;align-items:center;gap:14px}
-    body.print-docs .print-head .ph-seal{width:54px;height:54px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);position:relative}
-    body.print-docs .print-head .ph-seal::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(181,137,75,.55);border-radius:50%}
-    body.print-docs .print-head small{display:block;font-family:var(--sans);font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark)}
-    body.print-docs .print-head strong{display:block;font-family:var(--serif);font-size:20pt;line-height:1.1;color:var(--navy)}
-    body.print-docs .print-head em{font-style:normal;font-family:var(--sans);font-size:8.5pt;color:#555}
-    body.print-docs .print-head .ph-contact{text-align:right;font-size:8.5pt;line-height:1.6;color:#333}
-    body.print-docs .print-head .ph-contact b{color:var(--navy)}
-    body.print-docs .print-rule{display:block;height:0;border-top:1px solid var(--line);margin-bottom:18px}
-
-    body.print-docs .print-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
-    body.print-docs .print-title span{font-family:var(--sans);font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark)}
-    body.print-docs .print-title time{font-size:8.5pt;color:#777}
-    body.print-docs .panel h3{font-size:19pt;margin:0 0 12px;color:var(--navy)}
-    body.print-docs .panel ul{columns:1}
-    body.print-docs .panel li{padding:7px 0 7px 30px;border-bottom:1px solid #eee;font-size:11pt}
-    body.print-docs .panel li::before{content:"";width:13px;height:13px;border:1.4px solid var(--navy);border-radius:2px;top:10px;left:2px}
-    body.print-docs .panel .tip{border:0;background:#f6f3ea;border-left:3px solid var(--gold);padding:10px 14px;margin-top:16px;font-size:9.5pt;color:#444}
-
-    body.print-docs .print-notes{display:block;margin-top:22px;break-inside:avoid}
-    body.print-docs .print-notes .pn-row{display:flex;gap:10px;align-items:flex-end;margin-bottom:14px;font-size:9.5pt;color:#444}
-    body.print-docs .print-notes .pn-row span{white-space:nowrap}
-    body.print-docs .print-notes .pn-row i{flex:1;border-bottom:1px dotted #999;height:14px}
-
-    body.print-docs .print-foot{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;gap:16px;border-top:1px solid var(--gold);padding-top:7px;font-size:7.8pt;line-height:1.55;color:#555}
-    body.print-docs .print-foot b{color:var(--navy);font-weight:600}
-    body.print-docs .print-foot .pf-web{text-align:right}
-  }
-</style>
+<link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
 <a href="#main" class="skip">Przejdź do treści</a>
@@ -747,7 +395,7 @@
 
 <header id="hdr">
   <div class="container">
-    <a href="#start" class="brand" aria-label="Kancelaria Notarialna Tadeusz Stanisławek – strona główna">
+    <a href="/" class="brand" aria-label="Kancelaria Notarialna Tadeusz Stanisławek – strona główna">
       <div class="seal">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/></svg>
       </div>
@@ -761,12 +409,12 @@
     </button>
     <nav id="nav" aria-label="Menu główne">
       <ul>
-        <li><a href="#o-kancelarii">O kancelarii</a></li>
-        <li><a href="#czynnosci">Czynności</a></li>
-        <li><a href="#dokumenty">Dokumenty</a></li>
-        <li><a href="#faq">Pytania</a></li>
-        <li><a href="#linki">Rejestry</a></li>
-        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+        <li><a href="/#o-kancelarii">O kancelarii</a></li>
+        <li><a href="/#czynnosci">Czynności</a></li>
+        <li><a href="/#dokumenty">Dokumenty</a></li>
+        <li><a href="/poradnik">Poradnik</a></li>
+        <li><a href="/#faq">Pytania</a></li>
+        <li><a href="/#kontakt" class="nav-cta">Kontakt</a></li>
       </ul>
     </nav>
   </div>
@@ -782,7 +430,7 @@
       <p class="display reveal d1">Bezpieczeństwo prawne <em>Twoich</em> spraw</p>
       <p class="lead reveal d2">Kancelaria Notarialna Tadeusza Stanisławka w centrum Radomia. Sporządzamy akty notarialne i dokonujemy czynności notarialnych z należytą starannością, rzetelnie wyjaśniając ich skutki prawne.</p>
       <div class="btns reveal d3">
-        <a href="#kontakt" class="btn btn-gold">Umów wizytę
+        <a href="/#formularz" class="btn btn-gold">Umów wizytę
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#czynnosci" class="btn btn-ghost">Zakres czynności</a>
       </div>
@@ -846,18 +494,21 @@
         <h3>Nieruchomości</h3>
         <p>Obrót mieszkaniami, domami i gruntami.</p>
         <ul><li>umowy sprzedaży i przedwstępne</li><li>umowy deweloperskie</li><li>darowizny i zamiany</li><li>ustanowienie hipoteki, służebności</li></ul>
+        <a class="more" href="/sprzedaz-mieszkania" style="margin-right:16px">Sprzedaż mieszkania →</a><a class="more" href="/darowizna" style="margin-right:16px">Darowizna →</a>
       </div>
       <div class="service reveal d1">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
         <h3>Spadki i testamenty</h3>
         <p>Zabezpieczenie woli spadkodawcy i sprawne nabycie spadku.</p>
         <ul><li>testamenty notarialne</li><li>akty poświadczenia dziedziczenia</li><li>umowy działu spadku</li><li>przyjęcie lub odrzucenie spadku</li></ul>
+        <a class="more" href="/testament-notarialny" style="margin-right:16px">Testament →</a><a class="more" href="/akt-poswiadczenia-dziedziczenia" style="margin-right:16px">Dziedziczenie →</a>
       </div>
       <div class="service reveal d2">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.2-4.5 4-4.5"/></svg></div>
         <h3>Sprawy rodzinne</h3>
         <p>Regulacja stosunków majątkowych małżonków i rodziny.</p>
         <ul><li>umowy majątkowe małżeńskie</li><li>podział majątku wspólnego</li><li>umowy dożywocia</li><li>umowy o alimenty</li></ul>
+        <a class="more" href="/intercyza" style="margin-right:16px">Intercyza →</a>
       </div>
       <div class="service reveal">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 13h18"/></svg></div>
@@ -870,6 +521,7 @@
         <h3>Pełnomocnictwa i oświadczenia</h3>
         <p>Dokumenty potrzebne w urzędach, bankach i sądach.</p>
         <ul><li>pełnomocnictwa ogólne i szczególne</li><li>oświadczenia o poddaniu się egzekucji</li><li>zarząd sukcesyjny</li></ul>
+        <a class="more" href="/pelnomocnictwo-notarialne" style="margin-right:16px">Pełnomocnictwo →</a>
       </div>
       <div class="service reveal d2">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
@@ -882,6 +534,7 @@
         <h3>Depozyt notarialny</h3>
         <p>Bezpieczne rozliczenie stron transakcji.</p>
         <ul><li>przyjęcie pieniędzy w depozyt</li><li>wypłata po spełnieniu warunków</li><li>przechowanie dokumentów i papierów wartościowych</li></ul>
+        <a class="more" href="/depozyt-notarialny" style="margin-right:16px">Depozyt →</a>
       </div>
       <div class="service reveal d1">
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 17h14l-1.5-6h-11z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M8 11l1.5-4h5L16 11"/></svg></div>
@@ -1149,6 +802,45 @@
         </div>
       </div>
     </div>
+
+    <div class="form-wrap reveal" id="formularz">
+      <div class="form-aside">
+        <div class="eyebrow" style="color:var(--gold)">Zapytaj o termin</div>
+        <h3>Napisz do kancelarii</h3>
+        <p>Opisz krótko sprawę i podaj numer telefonu. Oddzwonimy lub odpiszemy, aby ustalić termin i listę potrzebnych dokumentów.</p>
+        <ul>
+          <li>bez zobowiązań</li>
+          <li>odpowiadamy w godzinach pracy kancelarii</li>
+          <li>w pilnych sprawach prosimy dzwonić</li>
+        </ul>
+        <p style="margin-top:18px;font-size:14px">tel. <a href="tel:+48483630990"><b>48 363 09 90</b></a> · kom. <a href="tel:+48513775403"><b>513 775 403</b></a></p>
+      </div>
+      <form class="cform" id="cform" action="/contact.php" method="post" novalidate>
+        <div><label for="f-name">Imię i nazwisko <span class="req">*</span></label><input id="f-name" name="imie" required maxlength="100" autocomplete="name"></div>
+        <div><label for="f-tel">Telefon <span class="req">*</span></label><input id="f-tel" name="telefon" type="tel" required maxlength="30" autocomplete="tel" pattern="[0-9 +()\-]{9,}"></div>
+        <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" maxlength="120" autocomplete="email"></div>
+        <div><label for="f-type">Rodzaj sprawy</label>
+          <select id="f-type" name="sprawa">
+            <option>Sprzedaż / zakup nieruchomości</option>
+            <option>Darowizna</option>
+            <option>Testament</option>
+            <option>Dziedziczenie (akt poświadczenia dziedziczenia)</option>
+            <option>Pełnomocnictwo</option>
+            <option>Umowa majątkowa małżeńska</option>
+            <option>Spółka / przedsiębiorstwo</option>
+            <option>Poświadczenie podpisu lub dokumentu</option>
+            <option>Depozyt notarialny</option>
+            <option>Inna sprawa</option>
+          </select></div>
+        <div class="full"><label for="f-when">Preferowany termin</label><input id="f-when" name="termin" maxlength="120" placeholder="np. przyszły tydzień, po południu"></div>
+        <div class="full"><label for="f-msg">Wiadomość <span class="req">*</span></label><textarea id="f-msg" name="wiadomosc" required maxlength="3000" placeholder="Krótki opis sprawy (bez numerów PESEL i danych wrażliwych)"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Strona www</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="ts" value="">
+        <div class="full"><label class="consent"><input type="checkbox" name="zgoda" value="1" required> <span>Wyrażam zgodę na przetwarzanie podanych danych w celu udzielenia odpowiedzi na zapytanie. Administratorem danych jest notariusz Tadeusz Stanisławek – szczegóły w <button type="button" class="linkbtn" onclick="document.getElementById('rodo').showModal()">informacji o przetwarzaniu danych</button>. <span class="req">*</span></span></label></div>
+        <div class="form-msg" id="cformMsg" role="status" aria-live="polite"></div>
+        <div class="full"><button type="submit" class="btn btn-gold">Wyślij zapytanie</button></div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -1161,11 +853,25 @@
       <p>Notariusz w Radomiu. Akty notarialne, testamenty, dziedziczenie, pełnomocnictwa i poświadczenia.</p>
     </div>
     <div>
+      <h5>Czynności</h5>
+      <ul>
+        <li><a href="/sprzedaz-mieszkania">Sprzedaż mieszkania</a></li>
+        <li><a href="/darowizna">Darowizna</a></li>
+        <li><a href="/testament-notarialny">Testament notarialny</a></li>
+        <li><a href="/akt-poswiadczenia-dziedziczenia">Poświadczenie dziedziczenia</a></li>
+        <li><a href="/pelnomocnictwo-notarialne">Pełnomocnictwo</a></li>
+        <li><a href="/intercyza">Intercyza</a></li>
+        <li><a href="/depozyt-notarialny">Depozyt notarialny</a></li>
+      </ul>
+    </div>
+    <div>
       <h5>Na skróty</h5>
       <ul>
-        <li><a href="#czynnosci">Czynności notarialne</a></li>
-        <li><a href="#dokumenty">Wymagane dokumenty</a></li>
-        <li><a href="#faq">Najczęstsze pytania</a></li>
+        <li><a href="/#czynnosci">Czynności notarialne</a></li>
+        <li><a href="/#dokumenty">Wymagane dokumenty</a></li>
+        <li><a href="/poradnik">Poradnik</a></li>
+        <li><a href="/#faq">Najczęstsze pytania</a></li>
+        <li><a href="/#formularz">Zapytaj o termin</a></li>
       </ul>
     </div>
     <div>
@@ -1201,6 +907,7 @@
       <li>Przysługuje Państwu prawo dostępu do danych, ich sprostowania, ograniczenia przetwarzania oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych – w zakresie, w jakim nie ogranicza tego obowiązek zachowania tajemnicy notarialnej.</li>
       <li>Podanie danych jest wymogiem ustawowym niezbędnym do dokonania czynności notarialnej.</li>
     </ol>
+    <p><strong>Formularz kontaktowy.</strong> Dane podane w formularzu (imię i nazwisko, telefon, e-mail, treść wiadomości) przetwarzamy wyłącznie w celu udzielenia odpowiedzi i ustalenia terminu czynności – na podstawie art. 6 ust. 1 lit. b i f RODO. Wiadomość trafia na skrzynkę e-mail kancelarii za pośrednictwem serwera hostingowego (OVH). Dane przechowujemy przez czas potrzebny do obsługi zapytania. Prosimy nie podawać w formularzu numerów PESEL ani danych o zdrowiu.</p>
     <p><strong>Strona internetowa</strong> nie wykorzystuje własnych plików cookie ani narzędzi analitycznych. Mapa Google ładowana jest wyłącznie po kliknięciu przycisku „Pokaż mapę”.</p>
   </div>
 </dialog>
@@ -1213,90 +920,6 @@
   <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Stanis%C5%82awa%20Moniuszki%2012%2C%2026-600%20Radom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-6.5-8-12a8 8 0 1 1 16 0c0 5.5-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg>Dojazd</a>
 </div>
 
-<script>
-(function(){
-  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-  $('#y').textContent = new Date().getFullYear();
-
-  // Menu mobilne
-  const nav = $('#nav'), mb = $('#menuBtn');
-  mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-  $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
-
-  // Nagłówek, przycisk do góry, aktywna sekcja
-  const hdr = $('#hdr'), tt = $('#toTop');
-  const secs = [...$$('main section[id]')];
-  function onScroll(){
-    const y = window.scrollY;
-    hdr.classList.toggle('scrolled', y > 20);
-    tt.classList.toggle('show', y > 700);
-    let cur = '';
-    secs.forEach(s => { if (s.offsetTop - 140 <= y) cur = s.id; });
-    $$('#nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur && !a.classList.contains('nav-cta')));
-  }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  tt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
-
-  // Animacje przy przewijaniu
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
-    $$('.reveal').forEach(el => io.observe(el));
-  } else { $$('.reveal').forEach(el => el.classList.add('in')); }
-
-  // Zakładki dokumentów
-  $$('.tab').forEach(t => t.addEventListener('click', () => {
-    $$('.tab').forEach(x => x.setAttribute('aria-selected', 'false'));
-    $$('.panel').forEach(p => p.classList.remove('show'));
-    t.setAttribute('aria-selected', 'true');
-    $('#' + t.dataset.t).classList.add('show');
-  }));
-
-  // Mapa ładowana na żądanie
-  $('#loadMap').addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.title = 'Mapa dojazdu – ul. Moniuszki 12, Radom';
-    f.loading = 'lazy';
-    f.src = 'https://maps.google.com/maps?q=Stanis%C5%82awa%20Moniuszki%2012%2C%2026-600%20Radom&z=16&output=embed';
-    $('#map').appendChild(f);
-  });
-
-
-  // Wielkość tekstu
-  const fsBtns = $$('.fs button');
-  function setFs(v){
-    document.documentElement.setAttribute('data-fs', v);
-    fsBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === String(v)));
-    try { localStorage.setItem('fs', v); } catch(e) {}
-  }
-  try { const s = localStorage.getItem('fs'); if (s) setFs(s); } catch(e) {}
-  fsBtns.forEach(b => b.addEventListener('click', () => setFs(b.dataset.fs)));
-
-  // Komunikat
-  const toast = $('#toast'); let tt2;
-  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt2); tt2 = setTimeout(() => toast.classList.remove('show'), 2400); }
-
-  // Kopiuj adres
-  $('#copyAddr').addEventListener('click', () => {
-    const t = 'Kancelaria Notarialna Tadeusz Stanisławek, ul. Stanisława Moniuszki 12 lok. 2, 26-600 Radom';
-    const done = () => say('Adres skopiowany do schowka');
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => say(t));
-    else say(t);
-  });
-
-  // Drukuj listę dokumentów
-  $('#printDocs').addEventListener('click', () => {
-    $('#printDate').textContent = 'Wydrukowano: ' + new Date().toLocaleDateString('pl-PL');
-    document.body.classList.add('print-docs');
-    window.print();
-    window.addEventListener('afterprint', () => document.body.classList.remove('print-docs'), {once:true});
-  });
-
-  // RODO
-  const dlg = $('#rodo');
-  $('#openRodo').addEventListener('click', () => dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''));
-  $('#closeRodo').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-})();
-</script>
+<script src="/site.js?v=2"></script>
 </body>
 </html>
