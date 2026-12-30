@@ -69,6 +69,11 @@
      "value": "142534378"
     }
    ],
+   "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Friday"], "opens": "08:30", "closes": "16:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday"], "opens": "09:30", "closes": "17:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00", "description": "Po uprzednim kontakcie telefonicznym"}
+   ],
    "foundingDate": "2010",
    "founder": {
     "@type": "Person",
@@ -261,7 +266,7 @@
     "@id": "https://stanislawek-notariusz.pl/#kancelaria"
    },
    "inLanguage": "pl-PL",
-   "dateModified": "2026-12-29"
+   "dateModified": "2026-12-30"
   }
  ]
 }
@@ -333,6 +338,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Jeżeli testament został zarejestrowany w Notarialnym Rejestrze Testamentów, notariusz może przeszukać rejestr i wskazać kancelarię, w której testament się znajduje. Rejestr nie zawiera treści testamentu, a sam wpis do niego jest dobrowolny."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "W jakich godzinach pracuje kancelaria notarialna? Czy notariusz przyjmuje w sobotę?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kancelaria jest czynna w poniedziałek, wtorek i piątek w godzinach 8:30–16:30, a w środę i czwartek w godzinach 9:30–17:30. W soboty notariusz przyjmuje w godzinach 9:00–13:00 – po uprzednim kontakcie telefonicznym pod numerem 48 363 09 90."
    }
   },
   {
@@ -600,6 +613,12 @@
   .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 22px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90;border-left:3px solid var(--gold)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+  /* Hours */
+  .hours{border-collapse:collapse;margin-top:4px}
+  .hours td{padding:2px 18px 2px 0;font-size:15px;color:#e5ece8;white-space:nowrap}
+  .hours td:last-child{font-weight:600;color:#fff}
+  .hours-note{display:block;font-size:12.5px;color:var(--gold-light);margin-top:6px}
 
   /* Fact sheet */
   .facts{background:#fff}
@@ -922,6 +941,7 @@
       <dt>Notariusz</dt><dd>Tadeusz Stanisławek</dd>
       <dt>Adres</dt><dd>ul. Stanisława Moniuszki 12 lok. 2, 26-600 Radom</dd>
       <dt>Telefon</dt><dd><a href="tel:+48483630990">48 363 09 90</a></dd>
+      <dt>Godziny pracy</dt><dd>pon., wt., pt. 8:30–16:30; śr., czw. 9:30–17:30; sobota 9:00–13:00 (po uprzednim kontakcie telefonicznym)</dd>
       <dt>Działalność od</dt><dd>2010 roku</dd>
       <dt>Samorząd notarialny</dt><dd>Izba Notarialna w Lublinie</dd>
       <dt>Obszar</dt><dd>Radom, powiat radomski, województwo mazowieckie</dd>
@@ -969,6 +989,10 @@
       <details>
         <summary>Jak sprawdzić, czy zmarły zostawił testament?</summary>
         <p>Jeżeli testament został zarejestrowany w Notarialnym Rejestrze Testamentów, notariusz może przeszukać rejestr i wskazać kancelarię, w której testament się znajduje. Rejestr nie zawiera treści testamentu, a sam wpis do niego jest dobrowolny.</p>
+      </details>
+      <details>
+        <summary>W jakich godzinach pracuje kancelaria notarialna? Czy notariusz przyjmuje w sobotę?</summary>
+        <p>Kancelaria jest czynna w poniedziałek, wtorek i piątek w godzinach 8:30–16:30, a w środę i czwartek w godzinach 9:30–17:30. W soboty notariusz przyjmuje w godzinach 9:00–13:00 – po uprzednim kontakcie telefonicznym pod numerem 48 363 09 90.</p>
       </details>
       <details>
         <summary>Gdzie znajduje się kancelaria notarialna przy ul. Moniuszki w Radomiu?</summary>
@@ -1033,8 +1057,14 @@
         </div>
         <div class="ci">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <!-- UWAGA: uzupełnić rzeczywiste godziny otwarcia -->
-          <div><small>Godziny pracy</small>poniedziałek – piątek<br>termin czynności prosimy uzgodnić telefonicznie</div>
+          <div><small>Godziny pracy</small>
+            <table class="hours">
+              <tr><td>pon., wt., pt.</td><td>8:30 – 16:30</td></tr>
+              <tr><td>śr., czw.</td><td>9:30 – 17:30</td></tr>
+              <tr><td>sobota</td><td>9:00 – 13:00*</td></tr>
+            </table>
+            <span class="hours-note">* po uprzednim kontakcie telefonicznym</span>
+          </div>
         </div>
         <div class="reg">
           Kancelaria Notarialna Tadeusz Stanisławek – Notariusz<br>
@@ -1079,6 +1109,9 @@
         <li>ul. Stanisława Moniuszki 12 lok. 2</li>
         <li>26-600 Radom</li>
         <li><a href="tel:+48483630990">tel. 48 363 09 90</a></li>
+        <li>pon., wt., pt. 8:30–16:30</li>
+        <li>śr., czw. 9:30–17:30</li>
+        <li>sob. 9:00–13:00 (po kontakcie tel.)</li>
       </ul>
     </div>
   </div>
