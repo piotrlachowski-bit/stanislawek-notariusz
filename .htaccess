@@ -2,8 +2,8 @@
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .txt .xml
 
-# Przekierowanie na HTTPS bez www - wlaczyc dopiero, gdy certyfikat SSL dziala
-# RewriteEngine On
-# RewriteCond %{HTTPS} off [OR]
-# RewriteCond %{HTTP_HOST} ^www\. [NC]
-# RewriteRule ^ https://stanislawek-notariusz.pl%{REQUEST_URI} [L,R=301]
+# Przekierowanie na HTTPS bez www
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://stanislawek-notariusz.pl%{REQUEST_URI} [L,R=301]
