@@ -668,12 +668,56 @@
     .mobile-bar a:last-child{background:var(--navy);color:#fff}
     .to-top{bottom:80px}
   }
+  /* Print-only blocks (hidden on screen) */
+  .print-head,.print-foot,.print-title,.print-notes{display:none}
+
   @media print{
-    body.print-docs main > section:not(#dokumenty), body.print-docs footer, body.print-docs .tabs, body.print-docs .doc-actions, body.print-docs .section-head p{display:none!important}
-    body.print-docs .panel{border:0;padding:0}
-    .topbar,header,.mobile-bar,.to-top,.map,.hero-emblem{display:none!important}
+    @page{size:A4;margin:14mm 16mm 12mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .topbar,header,.mobile-bar,.to-top,.map,.hero-emblem,.toast,.skip{display:none!important}
     .hero,.process,.contact-info{background:#fff!important;color:#000!important}
-    .reveal{opacity:1;transform:none}
+    .reveal{opacity:1!important;transform:none!important}
+
+    /* Tryb: drukuj listę dokumentów */
+    body.print-docs{background:#fff;font-size:11.5pt;color:#222;padding-bottom:0!important}
+    body.print-docs main{padding-bottom:22mm}
+    body.print-docs main > section:not(#dokumenty),
+    body.print-docs footer,
+    body.print-docs .tabs,
+    body.print-docs .doc-actions,
+    body.print-docs #dokumenty .section-head{display:none!important}
+    body.print-docs #dokumenty{background:#fff!important;padding:0!important}
+    body.print-docs #dokumenty .container{width:100%}
+    body.print-docs .panel{border:0;padding:0;max-width:none;animation:none}
+
+    body.print-docs .print-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:12px;border-bottom:2px solid var(--gold);margin-bottom:6px}
+    body.print-docs .print-head .ph-brand{display:flex;align-items:center;gap:14px}
+    body.print-docs .print-head .ph-seal{width:54px;height:54px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);position:relative}
+    body.print-docs .print-head .ph-seal::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(181,137,75,.55);border-radius:50%}
+    body.print-docs .print-head small{display:block;font-family:var(--sans);font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark)}
+    body.print-docs .print-head strong{display:block;font-family:var(--serif);font-size:20pt;line-height:1.1;color:var(--navy)}
+    body.print-docs .print-head em{font-style:normal;font-family:var(--sans);font-size:8.5pt;color:#555}
+    body.print-docs .print-head .ph-contact{text-align:right;font-size:8.5pt;line-height:1.6;color:#333}
+    body.print-docs .print-head .ph-contact b{color:var(--navy)}
+    body.print-docs .print-rule{display:block;height:0;border-top:1px solid var(--line);margin-bottom:18px}
+
+    body.print-docs .print-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
+    body.print-docs .print-title span{font-family:var(--sans);font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark)}
+    body.print-docs .print-title time{font-size:8.5pt;color:#777}
+    body.print-docs .panel h3{font-size:19pt;margin:0 0 12px;color:var(--navy)}
+    body.print-docs .panel ul{columns:1}
+    body.print-docs .panel li{padding:7px 0 7px 30px;border-bottom:1px solid #eee;font-size:11pt}
+    body.print-docs .panel li::before{content:"";width:13px;height:13px;border:1.4px solid var(--navy);border-radius:2px;top:10px;left:2px}
+    body.print-docs .panel .tip{border:0;background:#f6f3ea;border-left:3px solid var(--gold);padding:10px 14px;margin-top:16px;font-size:9.5pt;color:#444}
+
+    body.print-docs .print-notes{display:block;margin-top:22px;break-inside:avoid}
+    body.print-docs .print-notes .pn-row{display:flex;gap:10px;align-items:flex-end;margin-bottom:14px;font-size:9.5pt;color:#444}
+    body.print-docs .print-notes .pn-row span{white-space:nowrap}
+    body.print-docs .print-notes .pn-row i{flex:1;border-bottom:1px dotted #999;height:14px}
+
+    body.print-docs .print-foot{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;gap:16px;border-top:1px solid var(--gold);padding-top:7px;font-size:7.8pt;line-height:1.55;color:#555}
+    body.print-docs .print-foot b{color:var(--navy);font-weight:600}
+    body.print-docs .print-foot .pf-web{text-align:right}
   }
 </style>
 </head>
@@ -872,6 +916,18 @@
       <h2>Jakie dokumenty zabrać?</h2>
       <p>Wybierz rodzaj sprawy. Dokładną listę ustalimy indywidualnie przy umawianiu terminu.</p>
     </div>
+    <div class="print-head" aria-hidden="true">
+      <div class="ph-brand">
+        <div class="ph-seal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/></svg></div>
+        <div><small>Kancelaria Notarialna</small><strong>Tadeusz Stanisławek</strong><em>Notariusz w Radomiu</em></div>
+      </div>
+      <div class="ph-contact">
+        ul. Stanisława Moniuszki 12 lok. 2, 26-600 Radom<br>
+        tel. <b>48 363 09 90</b> · kom. <b>513 775 403</b><br>
+        stanislawek-notariusz.pl
+      </div>
+    </div>
+    <div class="print-title" aria-hidden="true"><span>Lista dokumentów do wizyty</span><time id="printDate"></time></div>
     <div class="tabs reveal" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-t="p1">Sprzedaż mieszkania</button>
       <button class="tab" role="tab" aria-selected="false" data-t="p2">Dziedziczenie</button>
@@ -925,6 +981,16 @@
       <p class="tip">Te czynności zwykle można przeprowadzić szybko – wystarczy krótki kontakt telefoniczny w celu uzgodnienia terminu.</p>
     </div>
     <div class="doc-actions"><button class="mini" id="printDocs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drukuj tę listę</button></div>
+    <div class="print-notes" aria-hidden="true">
+      <div class="pn-row"><span>Termin wizyty:</span><i></i><span>godz.:</span><i style="flex:.4"></i></div>
+      <div class="pn-row"><span>Uwagi:</span><i></i></div>
+      <div class="pn-row"><span></span><i></i></div>
+    </div>
+    <div class="print-foot" aria-hidden="true">
+      <div><b>Godziny pracy:</b> pon., wt., pt. 8:30–16:30 · śr., czw. 9:30–17:30 · sob. 9:00–13:00 (po kontakcie tel.)<br>
+      Lista ma charakter informacyjny – dokładny zestaw dokumentów ustalimy przy umawianiu terminu.</div>
+      <div class="pf-web"><b>stanislawek-notariusz.pl</b><br>NIP 799-11-65-242</div>
+    </div>
   </div>
 </section>
 
@@ -1219,9 +1285,10 @@
 
   // Drukuj listę dokumentów
   $('#printDocs').addEventListener('click', () => {
+    $('#printDate').textContent = 'Wydrukowano: ' + new Date().toLocaleDateString('pl-PL');
     document.body.classList.add('print-docs');
     window.print();
-    setTimeout(() => document.body.classList.remove('print-docs'), 500);
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-docs'), {once:true});
   });
 
   // RODO
